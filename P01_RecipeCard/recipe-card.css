@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css?family=Lato:300,400,900');
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font: 16px 'Lato', sans-serif;
+    color: #ffffff;
+    background: #20282d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* Recipe background and content area */
+main {
+    width: 1122px;
+    max-width: 100%;
+    min-height: 684px;
+    padding: 65px 6% 45px 49%;
+    background: #20282d url('images/food-image-bg.png') center / cover no-repeat;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 44px;
+    font-weight: 300;
+    margin: 0 0 25px;
+}
+
+.recipies-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 23px;
+    margin-bottom: 26px;
+}
+
+.recipies-info p { margin: 0; text-transform: uppercase; font-size: 13px; }
+.recipies-info p span { color: #b5c640; font-weight: 900; margin-left: 4px; }
+
+.btn-primary {
+    font: inherit;
+    color: #b5c640;
+    background: transparent;
+    border: 2px solid #b5c640;
+    border-radius: 25px;
+    padding: 11px 25px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btn-primary:hover, .btn-primary:focus-visible { background: #b5c640; color: #20282d; }
+
+/* Number the preparation steps without editing the HTML. */
+.prep-steps { list-style: none; padding: 0; margin: 30px 0 0; counter-reset: recipe; }
+.prep-steps .step {
+    position: relative;
+    padding-left: 38px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+    counter-increment: recipe;
+}
+.prep-steps .step::before {
+    content: counter(recipe) '.';
+    position: absolute;
+    left: 0;
+    top: -3px;
+    color: #b5c640;
+    font-size: 26px;
+    font-weight: 900;
+}
+
+@media (max-width: 850px) {
+    main { padding: 45px 6% 30px 42%; }
+    h1 { font-size: 36px; }
+}
+@media (max-width: 600px) {
+    body { padding: 0; }
+    main {
+        padding: 240px 24px 24px;
+        background: linear-gradient(to bottom, transparent 0, #20282d 235px), url('images/food-image-bg.png') left top / auto 270px no-repeat, #20282d;
+    }
+}
